@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admissions Navigator — Поступление за рубеж</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+    }
+
+    function filterUniversities() {
+      const selectedCountry = document.getElementById("countryFilter").value;
+      const selectedIELTS = document.getElementById("ieltsFilter").value;
+      const cards = document.querySelectorAll("#universities .card[data-country]");
+      const noResults = document.getElementById("noResults");
+
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const country = card.getAttribute("data-country");
+        const ielts = parseFloat(card.getAttribute("data-ielts"));
+
+        const countryMatch = selectedCountry === "all" || country === selectedCountry;
+        const ieltsMatch = selectedIELTS === "all" || ielts <= parseFloat(selectedIELTS);
+
+        if (countryMatch && ieltsMatch) {
+          card.style.display = "block";
+          visibleCount++;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      if (visibleCount === 0) {
+        noResults.style.display = "block";
+      } else {
+        noResults.style.display = "none";
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="brand">Helper</div>
+  <nav class="site-nav">
+    <a href="#" onclick="showSection('universities');return false;">Университеты</a>
+    <a href="#" onclick="showSection('guide');return false;">Пошагово</a>
+    <a href="#" onclick="showSection('exams');return false;">Экзамены</a>
+    <a href="#" onclick="showSection('tips');return false;">Советы</a>
+    <a href="#" onclick="showSection('resources');return false;">Ресурсы</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Поступление в университеты</h1>
+    <p>Упрощенная информация о поступлении в университеты.</p>
+  </div>
+</section>
+
+<main>
+
+<section id="universities" class="section active">
+  <h2>Университеты и их требования</h2>
+
+  <div class="filters">
+    <select id="countryFilter" onchange="filterUniversities()">
+      <option value="all">Все популярные страны</option>
+      <option value="usa">США</option>
+      <option value="uk">Великобритания</option>
+      <option value="canada">Канада</option>
+      <option value="germany">Германия</option>
+      <option value="netherlands">Нидерланды</option>
+      <option value="italy">Италия</option>
+      <option value="france">Франция</option>
+      <option value="switzerland">Швейцария</option>
+      <option value="singapore">Сингапур</option>
+      <option value="south-korea">Южная Корея</option>
+      <option value="japan">Япония</option>
+      <option value="australia">Австралия</option>
+      <option value="uae">ОАЭ</option>
+      <option value="turkey">Турция</option>
+    </select>
+
+    <select id="ieltsFilter" onchange="filterUniversities()">
+      <option value="all">Любой IELTS</option>
+      <option value="6">IELTS до 6.0+</option>
+      <option value="6.5">IELTS до 6.5+</option>
+      <option value="7">IELTS до 7.0+</option>
+      <option value="7.5">IELTS до 7.5+</option>
+    </select>
+  </div>
+
+  <p class="muted small">Ниже — краткие ориентиры. Всегда проверяй детали на официальных сайтах программ.</p>
+
+  <p id="noResults" class="muted small" style="display:none;">Пока нет университетов по этим фильтрам.</p>
+
+  <div class="grid">
+
+    <article class="card" data-country="usa" data-ielts="7">
+      <h3>США</h3>
+      <ul>
+        <li><strong>Massachusetts Institute of Technology (MIT)</strong> — предъявляет чёткие требования к экзаменам при поступлении на бакалавриат. Абитуриенты обязаны предоставить результаты SAT или ACT — сдача одного из этих экзаменов является обязательной. SAT Subject Tests не требуются. Университет не устанавливает минимальный проходной балл, однако ожидаются очень высокие результаты, особенно по математике. Экзамены на знание английского языка, такие как IELTS, TOEFL или Duolingo English Test, не являются обязательными, даже для международных студентов, и официальные минимальные баллы не указаны. Дополнительно требуется школьный транскрипт, рекомендации от учителей и мотивационные эссе.</li>
+        <li><strong>Stanford University</strong> — для абитуриентов, желающих подтвердить владение английским языком официально, Stanford обычно рассматривает результаты TOEFL iBT примерно 100+, IELTS Academic около 7.0 или выше, Duolingo English Test и другие признанные экзамены. Эти баллы являются ориентировочными для сильной заявки, но официальные минимальные значения не установлены университетом как обязательные для всех. SAT обычно находится примерно в диапазоне 1510–1570, а ACT — 34–35.</li>
+        <li><strong>Harvard University</strong> — у поступивших студентов обычно очень высокие результаты SAT: примерно 1510–1570 из 1600 или ACT около 34–35 из 36. Harvard не требует обязательной сдачи TOEFL или IELTS для бакалавриата, но университет рекомендует ориентироваться на TOEFL iBT около 100 или выше либо IELTS Academic около 7.0+.</li>
+      </ul>
+    </article>
+
+    <article class="card" data-country="uk" data-ielts="6.5">
+      <h3>Великобритания</h3>
+      <ul>
+        <li><strong>Imperial College London</strong> — требует подтверждение уровня английского языка от абитуриентов, если их предыдущее образование не велось полностью на английском языке. Для большинства программ минимальные требования стандартного уровня составляют: IELTS Academic — общий балл не ниже 6.5 при минимуме 6.0 за каждый компонент, TOEFL iBT — не ниже 92 баллов, либо Duolingo English Test — не ниже 115 баллов. Для некоторых программ и факультетов могут устанавливаться более высокие требования, например IELTS 7.0 overall с минимумом 6.5 по каждому компоненту.</li>
+        <li><strong>University of Oxford</strong> — требует подтверждение знания английского языка от иностранных абитуриентов. Стандартный уровень: IELTS Academic 7.0 overall с минимум 6.5 по каждому компоненту, либо TOEFL iBT 100 баллов. Повышенный уровень: IELTS Academic 7.5 overall с минимум 7.0 по каждому компоненту, либо TOEFL iBT 110 баллов. SAT для поступления в Оксфорд не требуется.</li>
+      </ul>
+    </article>
+
+    <article class="card" data-country="germany" data-ielts="7">
+      <h3>Германия / Швейцария</h3>
+      <ul>
+        <li><strong>ETH Zurich</strong> — необходимо иметь свидетельство о полном среднем образовании и пройти вступительную экзаменационную проверку от ETH. Основной язык обучения на бакалавриате — немецкий, поэтому нужен сертификат владения немецким языком уровня C1. Также может требоваться TOEFL iBT около 100 или IELTS Academic около 7.0. Это университет с очень высокими требованиями к знаниям, особенно по математике и естественным наукам.</li>
+      </ul>
+    </article>
+
+    <article class="card" data-country="singapore" data-ielts="7">
+      <h3>Сингапур</h3>
+      <ul>
+        <li><strong>NUS</strong> — National University of Singapore — один из ведущих университетов Азии. Абитуриент должен иметь завершённое среднее образование. Для поступления обычно требуется сильный академический профиль, высокий уровень английского языка, мотивационное письмо, достижения, проекты, олимпиады или волонтёрство. Университет обращает внимание не только на оценки, но и на активность вне школы.</li>
+      </ul>
+    </article>
+
+    <article class="card" data-country="netherlands" data-ielts="6.5">
+      <h3>Нидерланды</h3>
+      <ul>
+        <li><strong>TU Delft</strong> — один из ведущих технических университетов Европы. Для поступления требуется законченное среднее образование. Обучение на большинстве бакалаврских программ ведётся на английском языке, поэтому необходимо подтвердить знание языка: IELTS Academic 6.5 или TOEFL iBT 90. SAT и ACT не требуются и не учитываются при поступлении. Университет обращает внимание на математику и физику.</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<section id="guide" class="section">
+  <h2>Пошаговое руководство</h2>
+  <article class="card">
+    <ol>
+      <li>Выбор страны и специальности: на первом этапе абитуриент выбирает страну обучения и направление, которое соответствует его интересам, академическим возможностям и будущим целям.</li>
+      <li>Проверка требований: необходимо изучить требования выбранных университетов: школьные оценки, экзамены, уровень английского языка, дополнительные тесты и документы.</li>
+      <li>Экзамены: абитуриент готовится и сдаёт необходимые экзамены, например IELTS, TOEFL, SAT или вступительные тесты. Это зависит от страны и направления.</li>
+      <li>Эссе и рекомендации: на этом этапе пишутся мотивационные письма и запрашиваются рекомендательные письма от учителей.</li>
+      <li>Подача документов: все документы загружаются через официальные платформы университетов или национальные системы подачи заявок.</li>
+      <li>Оффер → виза: после получения предложения от университета абитуриент оформляет студенческую визу и готовится к переезду.</li>
+    </ol>
+  </article>
+</section>
+
+<section id="exams" class="section">
+  <h2>Основные экзамены</h2>
+  <div class="grid">
+    <article class="card"><h3>IELTS</h3><p>Международный экзамен для подтверждения уровня английского языка. Чаще всего требуется в диапазоне 6.5–7.0 и выше, но всё зависит от программы и страны.</p></article>
+    <article class="card"><h3>TOEFL</h3><p>Академический тест на знание английского языка, широко используемый университетами США, Канады и Европы. Обычно требуется формат TOEFL iBT.</p></article>
+    <article class="card"><h3>SAT</h3><p>Стандартизированный экзамен, используемый в основном университетами США для оценки академических знаний по математике и чтению. Во многих университетах он опциональный, но может усилить заявку.</p></article>
+    <article class="card"><h3>ACT</h3><p>Альтернатива экзамену SAT, также применяемая в США. Проверяет знания по математике, английскому языку, чтению и естественным наукам. Принимается наравне с SAT.</p></article>
+  </div>
+</section>
+
+<section id="tips" class="section">
+  <h2>Советы</h2>
+  <article class="card">
+    <ul class="bullets">
+      <li>Начинайте подготовку заранее. Поступление требует времени: экзамены, эссе и сбор документов лучше начинать минимум за 1–1,5 года до дедлайнов.</li>
+      <li>Проверяйте требования университетов, чтобы выбирать подходящий вариант исходя из своих возможностей.</li>
+      <li>Уделите особое внимание английскому языку, потому что он важен не только для экзаменов, но и для дальнейшего обучения.</li>
+      <li>Собирайте сильные рекомендации. Лучше запрашивать письма у учителей, которые хорошо знают ваши возможности.</li>
+      <li>Следите за дедлайнами. Пропущенный дедлайн может привести к автоматическому отказу даже при сильной заявке.</li>
+    </ul>
+  </article>
+</section>
+
+<section id="resources" class="section">
+  <h2>Полезные ресурсы</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Университеты</h3>
+      <ul>
+        <li><a href="https://www.mit.edu" target="_blank">MIT</a></li>
+        <li><a href="https://www.stanford.edu" target="_blank">Stanford University</a></li>
+        <li><a href="https://www.harvard.edu" target="_blank">Harvard University</a></li>
+        <li><a href="https://www.imperial.ac.uk" target="_blank">Imperial College London</a></li>
+        <li><a href="https://www.ox.ac.uk" target="_blank">University of Oxford</a></li>
+        <li><a href="https://ethz.ch/en.html" target="_blank">ETH Zurich</a></li>
+        <li><a href="https://nus.edu.sg" target="_blank">National University of Singapore</a></li>
+        <li><a href="https://www.tudelft.nl/en" target="_blank">TU Delft</a></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Экзамены и подготовка</h3>
+      <ul>
+        <li>IELTS / TOEFL official</li>
+        <li>SAT / ACT practice</li>
+        <li>OpenCourse / YouTube</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div>© 2025 Admissions Navigator</div>
+  <a class="back-to-top" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Наверх ↑</a>
+</footer>
+
+</body>
+</html>
+
